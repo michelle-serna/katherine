@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Para Katherine</title>
+<style>
+  body{
+    margin:0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background:linear-gradient(180deg,#ffdde1 0%,#ee9ca7 100%);
+    color:#333;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+  }
+  .card{
+    background:#fff;
+    border-radius:24px;
+    padding:40px 30px;
+    box-shadow:0 12px 28px rgba(0,0,0,0.15);
+    position:relative;
+    max-width:700px;
+    width:100%;
+    text-align:center;
+    overflow:hidden;
+    transition:all 0.5s ease;
+  }
+  h1{
+    margin:0;
+    font-size:30px;
+    color:#d6336c;
+    font-weight:700;
+  }
+  p{
+    font-size:18px;
+    margin-top:16px;
+    line-height:1.6;
+    color:#444;
+  }
+  .corazon{
+    font-size:40px;
+    margin-top:24px;
+    animation:latir 1.2s infinite;
+    color:#e63946;
+  }
+  @keyframes latir{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.3);}
+  }
+  .btn{
+    margin-top:30px;
+    padding:12px 28px;
+    font-size:18px;
+    font-weight:600;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(90deg,#ff758c,#ff7eb3);
+    color:#fff;
+    cursor:pointer;
+    box-shadow:0 6px 16px rgba(0,0,0,0.2);
+    transition:transform 0.2s, box-shadow 0.2s;
+  }
+  .btn:hover{
+    transform:scale(1.07);
+    box-shadow:0 8px 22px rgba(0,0,0,0.25);
+  }
+  #btn-musica{
+    margin-bottom:20px;
+    padding:10px 20px;
+    font-size:1rem;
+    border:none;
+    border-radius:20px;
+    background:linear-gradient(90deg,#ff758c,#ff7eb3);
+    color:#fff;
+    cursor:pointer;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+  }
+</style>
+</head>
+<body>
+
+<div class="card" id="tarjeta">
+  <button id="btn-musica">🎵 Reproducir canción</button>
+
+  <h1>Hola hermosa 🌸</h1>
+  <p>Espero que tengas un buen día. Sé que estás muy cansada y me siento un poquito culpable de eso… pero es que me encantas, me gusta demasiado pasar tiempo contigo.</p>
+  <p>Perdón si a veces no sé cómo expresarlo bien, pero lo que más quiero es verte feliz. Gracias por estar en mi vida y por darme la oportunidad de compartir momentos contigo ✨.</p>
+  <div class="corazon">❤</div>
+  <button class="btn">Siguiente</button>
+</div>
+
+<audio id="musica" src="Ed Sheeran-photograph.mp3" loop></audio>
+
+
+<script>
+const tarjeta = document.getElementById('tarjeta');
+const musica = document.getElementById('musica');
+const btnMusica = document.getElementById('btn-musica');
+let paso = 1;
+
+// Reproducir música al hacer clic
+btnMusica.addEventListener('click', () => {
+  musica.play().then(() => {
+    btnMusica.style.display = 'none';
+  }).catch(error => {
+    console.log("No se pudo reproducir la música:", error);
+    alert("No se pudo reproducir la música. Revisa la ruta del archivo y permisos del navegador.");
+  });
+});
+
+// Cambiar páginas
+document.addEventListener('click', e => {
+  if(e.target.classList.contains('btn')){
+    if(paso === 1){
+      tarjeta.innerHTML = `
+        <h1>Katherine 💖</h1>
+        <p>No sé qué me está pasando, porque contigo todo se siente distinto. Nunca me había comportado así con alguien y aunque me da un poco de miedo arriesgarme, contigo sí quiero hacerlo.</p>
+        <p>Tal vez no sé si esto funcione, pero quiero aprovechar cada momento para que confíes en mí. Me gustan muchas cosas de ti: tu voz, tu forma de ser, tu manera de ver la vida. Además de todo eso, admiro la gran persona y madre que eres. Tienes todo para lograr lo que te propongas.</p>
+        <div class="corazon">❤</div>
+        <button class="btn">Siguiente</button>
+      `;
+      paso = 2;
+    } else if(paso === 2){
+      tarjeta.innerHTML = `
+        <h1>Perdón si ayer te confundí 🙏</h1>
+        <p>Sé que a veces puedo ser muy tonta con mis comentarios y Mi intención no es hacerte daño, es hacerte la vida más bonita. No soy perfecta, pero tú me haces querer ser diferente.</p>
+        <p>Me gustas y no quiero que te sientas presionada a nada. Me gustaría ser tu apoyo, y si en algún momento algo te incomoda, quiero que me lo digas. No me gusta estar enojada contigo, quiero que lo nuestro sea especial y que nos haga sentir bien siempre.</p>
+        <div class="corazon">❤</div>
+        <button class="btn">Siguiente</button>
+      `;
+      paso = 3;
+    } else if(paso === 3){
+      tarjeta.innerHTML = `
+        <h1>Katherine 🌹</h1>
+        <p>Siempre voy a estar para ti, incluso si solo llegamos a ser amigas. Gracias por este sentimiento que me haces sentir, en serio me encantas ✨.</p>
+        <div class="corazon">❤</div>
+      `;
+      paso = 4;
+    }
+  }
+});
+</script>
+
+</body>
+</html>
